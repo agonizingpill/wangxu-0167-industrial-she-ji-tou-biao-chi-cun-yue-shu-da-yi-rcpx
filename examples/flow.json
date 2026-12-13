@@ -1,0 +1,169 @@
+[
+  {
+    "action": "invite",
+    "body": {
+      "invite_id": "G",
+      "bidder": "青叶",
+      "tender": "A",
+      "annexes": [
+        "技术书",
+        "补图"
+      ],
+      "enabled": true
+    },
+    "expect": {
+      "enabled": true
+    }
+  },
+  {
+    "action": "issue",
+    "body": {
+      "drawing": "D1",
+      "tender": "A",
+      "annex": "技术书",
+      "dimension": "柜宽",
+      "unit": "cm",
+      "lower": 70,
+      "upper": 90,
+      "live": true
+    },
+    "expect": {
+      "low_mm": 700
+    }
+  },
+  {
+    "action": "issue",
+    "body": {
+      "drawing": "D2",
+      "tender": "A",
+      "annex": "补图",
+      "dimension": "柜宽",
+      "unit": "mm",
+      "lower": 750,
+      "upper": 930,
+      "live": true
+    },
+    "expect": {
+      "high_mm": 930
+    }
+  },
+  {
+    "action": "ask",
+    "body": {
+      "question": "Q",
+      "invite_id": "G",
+      "bidder": "青叶",
+      "prompt": "柜宽限制是什么",
+      "follow": "-"
+    },
+    "expect": {
+      "dimension": "柜宽"
+    }
+  },
+  {
+    "action": "intersect",
+    "body": {
+      "proof": "P",
+      "question": "Q"
+    },
+    "expect": {
+      "minimum": 750,
+      "maximum": 900
+    }
+  },
+  {
+    "action": "reply",
+    "body": {
+      "letter": "L",
+      "proof": "P",
+      "bidder": "青叶",
+      "proposed_mm": 900
+    },
+    "expect": {
+      "statement": "柜宽允许 750–900 mm",
+      "compliant": true
+    }
+  },
+  {
+    "action": "ask",
+    "body": {
+      "question": "Q2",
+      "invite_id": "G",
+      "bidder": "青叶",
+      "prompt": "窄一些行吗",
+      "follow": "Q"
+    },
+    "expect": {
+      "dimension": "柜宽"
+    }
+  },
+  {
+    "action": "issue",
+    "body": {
+      "drawing": "D2",
+      "tender": "A",
+      "annex": "补图",
+      "dimension": "柜宽",
+      "unit": "mm",
+      "lower": 910,
+      "upper": 930,
+      "live": true
+    },
+    "expect": {
+      "low_mm": 910
+    }
+  },
+  {
+    "action": "reply",
+    "body": {
+      "letter": "L2",
+      "proof": "P",
+      "bidder": "青叶",
+      "proposed_mm": 900
+    },
+    "error": "redraw_required"
+  },
+  {
+    "action": "intersect",
+    "body": {
+      "proof": "P2",
+      "question": "Q2"
+    },
+    "expect": {
+      "feasible": false
+    }
+  },
+  {
+    "action": "reply",
+    "body": {
+      "letter": "L3",
+      "proof": "P2",
+      "bidder": "青叶",
+      "proposed_mm": 910
+    },
+    "error": "contradictory_constraints"
+  },
+  {
+    "action": "invite",
+    "body": {
+      "invite_id": "G",
+      "bidder": "青叶",
+      "tender": "A",
+      "annexes": [
+        "技术书"
+      ],
+      "enabled": false
+    },
+    "expect": {
+      "enabled": false
+    }
+  },
+  {
+    "action": "intersect",
+    "body": {
+      "proof": "P3",
+      "question": "Q2"
+    },
+    "error": "permission_changed"
+  }
+]
